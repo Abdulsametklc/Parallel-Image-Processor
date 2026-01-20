@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>ThreadMosaicUI</AssemblyName>
+    <RootNamespace>ThreadMosaicUI</RootNamespace>
+  </PropertyGroup>
+
+  <!-- Native DLL'i kopyala -->
+  <ItemGroup>
+    <None Include="..\ThreadMosaicEngine\build\bin\Release\ThreadMosaicEngine.dll" 
+          CopyToOutputDirectory="PreserveNewest"
+          Link="ThreadMosaicEngine.dll"
+          Condition="Exists('..\ThreadMosaicEngine\build\bin\Release\ThreadMosaicEngine.dll')" />
+  </ItemGroup>
+
+</Project>
